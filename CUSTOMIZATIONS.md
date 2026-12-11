@@ -45,6 +45,20 @@ one-handed use. Tapping it still sends Tab. It is an `&lt` key (tap-preferred,
 300 ms), so hold it for longer than the tapping term before you press the next
 key. Tap then hold to get Tab auto-repeat.
 
+Holding Esc enables the Mouse layer the same way (`&lt`, tap = Esc).
+
+### Mouse (new layer, index 8)
+
+Appended after FnMedia in `config/quacken_flex.keymap`.
+
+```
+home:     Shift Gui Ctrl Alt — │ ←       ↓       ↑       →       —
+bottom:   — — — — —           │ scroll← scroll↑ scroll↓ scroll→ —
+thumbs:   □ □ □               │ left-click middle-click right-click
+```
+
+Modifiers are plain keys (no hold-tap) for Shift/Ctrl+click and drag.
+
 ### Symbols
 
 `;` and `:` sit on the same keys as `,` and `.` in Ergo-L (Shift+`,` = `;`,

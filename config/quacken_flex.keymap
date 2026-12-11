@@ -1,5 +1,7 @@
 #include <aekeynox/selenium.keymap>
 
+#define MOUSE_LAYER 8  // appended after FN_MEDIA_LAYER (7), see below
+
 // Personal layer overrides (Ergo-L host). These replace whole layers from
 // include/aekeynox/selenium.keymap: after syncing with upstream, check that
 // the untouched keys of these layers still match their upstream definition.
@@ -11,11 +13,12 @@
 };
 
 // Base: Tab held = NavNum, for one-handed nav/edit shortcuts on the left hand
-// (with VIM_NAVIGATION, NavNum is still in the keymap but no key reaches it)
+// (with VIM_NAVIGATION, NavNum is still in the keymap but no key reaches it);
+// Esc held = Mouse
 &base_layer {
   bindings = <SELENIUM_KEYMAP_BINDINGS(
     &lt NAV_NUM_LAYER LTOP  ,  &kp Q  &kp W  &kp E  &kp R  &kp T   ,   &kp Y  &kp U  &kp I     &kp O   &kp P     ,  &kp RTOP   ,
-    &kp LHOME  ,  &H4 A  &H3 S  &H2 D  &H1 F  &kp G   ,   &kp H  &H1 J  &H2 K     &H3 L   &H4 SEMI  ,  &kp RHOME  ,
+    &lt MOUSE_LAYER LHOME ,  &H4 A  &H3 S  &H2 D  &H1 F  &kp G   ,   &kp H  &H1 J  &H2 K     &H3 L   &H4 SEMI  ,  &kp RHOME  ,
     &kp LSHIFT ,  &kp Z  &kp X  &kp C  &kp V  &kp B   ,   &kp N  &kp M  &kp COMMA &kp DOT &kp FSLH  ,  &kp RSHIFT ,
            LTHUMB_TUCK , LTHUMB_HOME , LTHUMB_REACH   ,   RTHUMB_REACH , RTHUMB_HOME , RTHUMB_TUCK
   )>;
@@ -61,4 +64,20 @@
     &trans  ,  &kp F9  &kp F10 &kp F11 &kp F12 &none    ,   &bt BT_SEL 0  &kp C_PREV  &kp C_VOL_DN  &kp C_BRI_DN   &kp INS     ,  &trans ,
                        &trans , &bootloader , &trans    ,   &trans , &sys_reset , &studio_unlock
   )>;
+};
+
+// Mouse: cursor on HJKL, natural scrolling below as in VimNav, clicks on the
+// right thumbs; plain modifiers on the left home row for Shift/Ctrl+click
+/ {
+  keymap {
+    mouse_layer: mouse_layer {
+      display-name = "Mouse";
+      bindings = <SELENIUM_KEYMAP_BINDINGS(
+        &trans  ,  &none       &none        &none        &none        &none  ,   &none            &none            &none          &none             &none  ,  &trans ,
+        &trans  ,  &kp LSHIFT  &kp GUI_OPT  &kp CTL_CMD  &kp ALT_CTL  &none  ,   &mmv MOVE_LEFT   &mmv MOVE_DOWN   &mmv MOVE_UP   &mmv MOVE_RIGHT   &none  ,  &trans ,
+        &trans  ,  &none       &none        &none        &none        &none  ,   X_MSC_L          X_MSC_U          X_MSC_D        X_MSC_R           &none  ,  &trans ,
+                                       &trans , &trans , &trans          ,   &mkp LCLK , &mkp MCLK , &mkp RCLK
+      )>;
+    };
+  };
 };
