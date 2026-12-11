@@ -85,11 +85,13 @@ Ctrl+W is sent as `LC(T)`, the QWERTY `T` key being `w` in Ergo-L.
 ### NumRow
 
 Operators on the bottom row; `-` `.` `,` stay transparent on their Ergo-L keys.
+`k` sits on the free left ring key, next to `€` (Shift+1), to type `27k€`
+without leaving the layer.
 
 ```
 bottom:   — — — — —  │ - , . : /
-      →   ~ — □ = #  │ □ + : □ /
-types:    ~ — - = #  │ . + : , /
+      →   ~ k □ = #  │ □ + : □ /
+types:    ~ k - = #  │ . + : , /
 ```
 
 ### FnMedia
