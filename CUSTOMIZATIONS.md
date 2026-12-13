@@ -75,6 +75,8 @@ bottom, right:   | ! ; : ?   →   : ! | ; ?
 ### VimNav
 
 Tab switching and close tab on the left top row; natural vertical scrolling.
+The right outer top key locks NavLock, as upstream (`Del` stays on the left
+thumb).
 
 ```
 top, left:       — Ctrl+W vim-prev vim-next —
