@@ -1,3 +1,6 @@
+// Mouse cursor max speed, must be set before pointing.h (via selenium.keymap)
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 1500  // default=600 (too slow)
+
 #include <aekeynox/selenium.keymap>
 
 #define MOUSE_LAYER 8  // appended after FN_MEDIA_LAYER (7), see below

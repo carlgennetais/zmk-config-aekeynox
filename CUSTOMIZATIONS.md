@@ -59,6 +59,10 @@ thumbs:   □ □ □               │ left-click middle-click right-click
 
 Modifiers are plain keys (no hold-tap) for Shift/Ctrl+click and drag.
 
+Cursor max speed is raised to 1500 (ZMK default 600) with
+`ZMK_POINTING_DEFAULT_MOVE_VAL`, defined at the top of the keymap, before
+`selenium.keymap` includes `pointing.h`.
+
 ### Symbols
 
 `;` and `:` sit on the same keys as `,` and `.` in Ergo-L (Shift+`,` = `;`,
